@@ -1,5 +1,3 @@
-# Example: Convert Oracle DDL to Teradata DDL
-
 ```python
 # -*- coding: utf-8 -*-
 #
@@ -97,15 +95,15 @@ if __name__ == "__main__":
     sample_ddl = """
     -- Oracle DDL
     CREATE TABLE My_Schema.Sample_Table (
-    varchar_1 varchar,
-    varchar_2 varchar(100) NOT NULL,
-    char_1 char,
-    char_2 char(100) NOT NULL,
-    float_1 float,
-    float_2 number(1,2) NOT NULL,
-    byteint_1 number(3) NOT NULL,
-    smallint_1 number(5),
-    integer_1 number(10)
+      varchar_1 varchar,
+      varchar_2 varchar(100) NOT NULL,
+      char_1 char,
+      char_2 char(100) NOT NULL,
+      float_1 float,
+      float_2 number(1,2) NOT NULL,
+      byteint_1 number(3) NOT NULL,
+      smallint_1 number(5),
+      integer_1 number(10)
     );
     """
 
@@ -134,7 +132,7 @@ if __name__ == "__main__":
         """\
         CREATE TABLE {table}
         (
-        {colmns_define}
+          {colmns_define}
         )""").format(
         table=table.name,
         colmns_define=",\n  ".join(cols_defs),
