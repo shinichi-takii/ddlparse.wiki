@@ -62,7 +62,7 @@ def teradata_data_type(col: DdlParseColumn):
     }
 
 
-    is_hit = False
+    is_match = False
     for td_type, conditions in TERADATA_DATA_TYPE_DIC.items():
         for source_datatype in conditions['datatypes']:
 
@@ -70,17 +70,17 @@ def teradata_data_type(col: DdlParseColumn):
                 or re.search(source_datatype['datatype'], col.data_type):
 
                 if source_datatype['length_gt'] is None:
-                    is_hit = True
+                    is_match = True
 
                 elif col.length >= source_datatype['length_gt']:
                     if col.scale is None and source_datatype['def_scale'] is None:
-                        is_hit = True
+                        is_match = True
                     elif col.scale is not None and source_datatype['def_scale']:
-                        is_hit = True
+                        is_match = True
                     elif col.scale is None and source_datatype['def_scale'] == False:
-                        is_hit = True
+                        is_match = True
 
-            if is_hit:
+            if is_match:
                 return "{}{}".format(
                     td_type,
                     "" if not conditions['write_length'] or col.length is None else "({}{})".format(
@@ -92,51 +92,53 @@ def teradata_data_type(col: DdlParseColumn):
 
 
 
-sample_ddl = """
--- Oracle DDL
-CREATE TABLE My_Schema.Sample_Table (
-  varchar_1 varchar,
-  varchar_2 varchar(100) NOT NULL,
-  char_1 char,
-  char_2 char(100) NOT NULL,
-  float_1 float,
-  float_2 number(1,2) NOT NULL,
-  byteint_1 number(3) NOT NULL,
-  smallint_1 number(5),
-  integer_1 number(10)
-);
-"""
+if __name__ == "__main__":
+
+    sample_ddl = """
+    -- Oracle DDL
+    CREATE TABLE My_Schema.Sample_Table (
+    varchar_1 varchar,
+    varchar_2 varchar(100) NOT NULL,
+    char_1 char,
+    char_2 char(100) NOT NULL,
+    float_1 float,
+    float_2 number(1,2) NOT NULL,
+    byteint_1 number(3) NOT NULL,
+    smallint_1 number(5),
+    integer_1 number(10)
+    );
+    """
 
 
-# Specify source database of Oracle
-table = DdlParse().parse(
-    ddl=sample_ddl,
-    source_database=DdlParse.DATABASE.oracle
-)
+    # Specify source database of Oracle
+    table = DdlParse().parse(
+        ddl=sample_ddl,
+        source_database=DdlParse.DATABASE.oracle
+    )
 
 
-cols_defs = []
-for col in table.columns.values():
-    col_name = col.get_name()
-    data_type = teradata_data_type(col)
-    not_null = " NOT NULL" if col.not_null else ""
+    cols_defs = []
+    for col in table.columns.values():
+        col_name = col.get_name()
+        data_type = teradata_data_type(col)
+        not_null = " NOT NULL" if col.not_null else ""
 
-    cols_defs.append("{name} {data_type}{not_null}".format(
-        name=col_name,
-        data_type=data_type,
-        not_null=not_null,
-    ))
+        cols_defs.append("{name} {data_type}{not_null}".format(
+            name=col_name,
+            data_type=data_type,
+            not_null=not_null,
+        ))
 
 
-teradata_ddl = textwrap.dedent(
-    """\
-    CREATE TABLE {table}
-    (
-      {colmns_define}
-    )""").format(
-    table=table.name,
-    colmns_define=",\n  ".join(cols_defs),
-)
+    teradata_ddl = textwrap.dedent(
+        """\
+        CREATE TABLE {table}
+        (
+        {colmns_define}
+        )""").format(
+        table=table.name,
+        colmns_define=",\n  ".join(cols_defs),
+    )
 
-print(teradata_ddl)
+    print(teradata_ddl)
 ```
