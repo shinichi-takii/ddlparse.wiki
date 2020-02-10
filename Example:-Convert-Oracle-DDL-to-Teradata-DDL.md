@@ -25,7 +25,7 @@ def teradata_data_type(col: DdlParseColumn):
         [str] -- Teradata data type string
     """
 
-    # BigQuery data type = {source_database: [data type, ...], ...}
+    # BigQuery data type = {write_length: (True|False), datatypes: [{datatype: ("literal"|regexp), length_gt: (None|[0-9]+), def_scale: (None|True|False) }, ...]}
     TERADATA_DATA_TYPE_DIC = OrderedDict()
     TERADATA_DATA_TYPE_DIC["VARCHAR"] = {
         'write_length': True,
