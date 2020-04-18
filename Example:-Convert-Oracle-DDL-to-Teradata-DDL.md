@@ -48,17 +48,17 @@ def teradata_data_type(col: DdlParseColumn):
             {'datatype': "NUMBER", 'length_gt': 0, 'def_scale': True}
         ]
     }
-    TERADATA_DATA_TYPE_DIC["BYTEINT"] = {
+    TERADATA_DATA_TYPE_DIC["INTEGER"] = {
         'write_length': False,
-        'datatypes': [{'datatype': "NUMBER", 'length_gt': 3, 'def_scale': False}]
+        'datatypes': [{'datatype': "NUMBER", 'length_gt': 10, 'def_scale': False}]
     }
     TERADATA_DATA_TYPE_DIC["SMALLINT"] = {
         'write_length': False,
         'datatypes': [{'datatype': "NUMBER", 'length_gt': 5, 'def_scale': False}]
     }
-    TERADATA_DATA_TYPE_DIC["INTEGER"] = {
+    TERADATA_DATA_TYPE_DIC["BYTEINT"] = {
         'write_length': False,
-        'datatypes': [{'datatype': "NUMBER", 'length_gt': 10, 'def_scale': False}]
+        'datatypes': [{'datatype': "NUMBER", 'length_gt': 3, 'def_scale': False}]
     }
 
 
