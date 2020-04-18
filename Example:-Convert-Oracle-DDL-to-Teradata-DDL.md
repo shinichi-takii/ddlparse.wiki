@@ -1,3 +1,5 @@
+## Code
+
 ```python
 # -*- coding: utf-8 -*-
 #
@@ -139,4 +141,22 @@ if __name__ == "__main__":
     )
 
     print(teradata_ddl)
+```
+
+
+## Output
+
+```sql
+CREATE TABLE Sample_Table
+(
+  varchar_1 VARCHAR,
+  varchar_2 VARCHAR(100) NOT NULL,
+  char_1 CHAR,
+  char_2 CHAR(100) NOT NULL,
+  float_1 FLOAT,
+  float_2 FLOAT NOT NULL,
+  byteint_1 BYTEINT NOT NULL,
+  smallint_1 SMALLINT,
+  integer_1 INTEGER
+)
 ```
