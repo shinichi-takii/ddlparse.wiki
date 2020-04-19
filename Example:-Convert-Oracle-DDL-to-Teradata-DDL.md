@@ -60,6 +60,10 @@ def teradata_data_type(col: DdlParseColumn):
         'write_length': False,
         'datatypes': [{'datatype': "NUMBER", 'length_gt': 3, 'def_scale': False}]
     }
+    TERADATA_DATA_TYPE_DIC["DECIMAL(38, 0)"] = {
+        'write_length': False,
+        'datatypes': [{'datatype': "NUMBER", 'length_gt': None, 'def_scale': False}]
+    }
 
 
     is_match = False
@@ -72,7 +76,7 @@ def teradata_data_type(col: DdlParseColumn):
                 if source_datatype['length_gt'] is None:
                     is_match = True
 
-                elif col.length >= source_datatype['length_gt']:
+                elif col.length is not None and col.length >= source_datatype['length_gt']:
                     if col.scale is None and source_datatype['def_scale'] is None:
                         is_match = True
                     elif col.scale is not None and source_datatype['def_scale']:
@@ -105,7 +109,8 @@ if __name__ == "__main__":
       float_2 number(1,2) NOT NULL,
       byteint_1 number(3) NOT NULL,
       smallint_1 number(5),
-      integer_1 number(10)
+      integer_1 number(10),
+      decimal_1 number
     );
     """
 
@@ -157,6 +162,7 @@ CREATE TABLE Sample_Table
   float_2 FLOAT NOT NULL,
   byteint_1 BYTEINT NOT NULL,
   smallint_1 SMALLINT,
-  integer_1 INTEGER
+  integer_1 INTEGER,
+  decimal_1 DECIMAL(38, 0)
 )
 ```
